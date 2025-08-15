@@ -1,95 +1,75 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import { useState } from "react";
+import { Button } from "@/components/ui/button" ;
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardHeader, CardContent } from "@/components/ui/card"
+import { ScrollArea } from "@/components/ui/scroll-area"
+
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.js</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+  const [message, setMessage] = useState("")
+  const [response, setResponse] = useState("")
+  const [streaming, setStreaming] = useState("")
+  const [loading, setLoading] = useState("")
+  const [streamResponse, setstreamResponse] = useState("")
+
+  // method that will collect the data and send it to the backend
+  const handleChat = async () => {
+    setLoading(true)
+    setResponse("")
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({message, promptType: "another"}) // the data comes in the string
+      }) 
+
+      const data = await res.json()
+        setResponse(data.response) // stored the response in json format in data
+      
+    } catch (error) {
+      setResponse("Error: " + error.message)
+    }
+    setLoading(false)
+  }
+
+
+  return (
+<div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 p-4">
+  <h3 className="text-3xl md:text-5xl font-bold mb-12  text-gray-800">
+   Welcome
+  </h3>
+
+<div className="flex flex-col md:flex-row gap-12 justify-center items-center min-h-screen">
+  {/* Hitesh Button */}
+  <div className="flex justify-center items-center p-6 md:p-12">
+    <a href="/hitesh">
+      <Button className="px-16 md:px-28 py-8 md:py-12 text-3xl md:text-2xl font-bold bg-purple-600 text-white hover:bg-purple-700 rounded-2xl shadow-xl">
+        Hitesh
+      </Button>
+    </a>
+  </div>
+
+  {/* Piyush Button */}
+  <div className="flex justify-center items-center p-6 md:p-12">
+    <a href="/piyush">
+      <Button className="px-16 md:px-28 py-8 md:py-12 text-3xl md:text-2xl font-bold bg-purple-600 text-white hover:bg-purple-700 rounded-2xl shadow-xl">
+        Piyush
+      </Button>
+    </a>
+  </div>
+</div>
+
+
+
+    
+  </div>
+
+
+    
   );
 }
