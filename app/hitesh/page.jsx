@@ -39,49 +39,45 @@ export default function Hitesh() {
 
 
   return (
+    <div className="min-h-screen flex flex-col items-center justify-start bg-gray-200 py-10 px-4">
+  <h1 className="text-3xl md:text-4xl font-bold text-center">
+    Haanji, Main hu Hitesh Chaudhary.
+  </h1>
 
-    <div >
-      <h1 className="flex flex-col items-center justify-center min-h-screen bg-gray-200">
-         Haanji, Main hu Hitesh Chaudhary. 
-
-         {/* for sending the msg  */}
-     <div className="flex justify-center items-center mt-10 " >
+  {/* Textarea */}
+  <div className="flex justify-center items-center mt-10 w-full">
     <Textarea
-    value={message}
-    onChange={(e) => setMessage(e.target.value)}
-    placeholder="Type your message here..."
-    className="w-full max-w-3xl h-40 md:h-56 px-6 py-4 text-lg border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      value={message}
+      onChange={(e) => setMessage(e.target.value)}
+      placeholder="Type your message here..."
+      className="w-full max-w-3xl h-40 md:h-56 px-6 py-4 text-lg border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
     />
-    </div>
+  </div>
 
-        {/* button  */}
-        <div>
-          <Button 
-          onClick={handleChat}
-          className="bg-purple-500 hover:bg-purple-600 text-white p-3 rounded-full items-center justify-center"
-          style={{padding: "10px 20px"}}> 
-          {loading? "Loading..." : "Chat"} 
-          </Button>
+  {/* Button */}
+  <div className="flex flex-col items-center mt-6 gap-4">
+    <Button 
+      onClick={handleChat}
+      className="bg-purple-500 hover:bg-purple-600 text-white px-8 py-4 rounded-full text-lg md:text-xl"
+    >
+      {loading ? "Loading..." : "Chat"}
+    </Button>
 
-          {/* the response  */}
-          <Card className="w-full max-w-2xl">
-          <CardHeader>
-          <h2 className="text-xl font-semibold">Response</h2>
-          </CardHeader>
-          <CardContent>
-
-        <ScrollArea className="w-full max-w-3xl h-40 md:h-56 border border-gray-300 rounded-xl shadow-sm">
-          <pre className="p-4 text-lg whitespace-pre-wrap break-words">
-          {response}
+    {/* Response */}
+    <Card className="w-full max-w-2xl mt-6">
+      <CardHeader>
+        <h2 className="text-xl font-semibold">Response</h2>
+      </CardHeader>
+      <CardContent>
+        <ScrollArea className="w-full h-40 md:h-56 border border-gray-300 rounded-xl shadow-sm">
+          <pre className="p-4 text-lg whitespace-pre-wrap break-words min-h-full">
+            {response || "Waiting for response..."}
           </pre>
         </ScrollArea>
-
-
       </CardContent>
     </Card>
-        </div>
-      </h1>
-    </div>
-    
+  </div>
+</div>
+
   );
 }
